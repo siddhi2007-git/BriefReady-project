@@ -16,7 +16,7 @@ No database, user login, Firebase, or third-party integrations are used. All sta
   - **Quote verification in code**: Every Confirmed and Unclear quote is searched in code inside the source text, ignoring only case, extra whitespace, and curly versus straight quotes. Quotes that are not found are removed and the point is changed to Missing.
   - **Vague word rule in code**: Subjective or vague terms (such as modern, simple, clean, nice, professional, quickly, fast, soon, ASAP, user-friendly, attractive, good, and related terms) prevent a point from being marked Confirmed. Those points are moved to Unclear with a clarifying question.
   - **Checklist rule in code**: If pages, features, content, deadline, budget, or definition of done has no point after analysis, a Missing point with a plain-language question is added automatically.
-- **Editable draft brief**: Generates fields for all ten categories using Confirmed points only. Unresolved fields show "To be confirmed". Includes an interactive deliverables checklist built strictly from confirmed deliverables. Any field edited by the user is marked "Edited by you" and includes a Reset option.
+- **Editable draft brief**: Generates fields for all ten categories using Confirmed points only. Unresolved fields show "To be confirmed". Includes an interactive deliverables checklist built strictly from confirmed deliverables and features. Any field edited by the user is marked "Edited by you" and includes a Reset option.
 - **Client questions**: Short, polite, plain-language questions for all Unclear and Missing points, ordered by scope and features, then deadline and budget, then content, then design. Shows the top 5 first with a "Show all" toggle.
 - **Copy actions**: Clean plain-text "Copy brief" and "Copy questions" buttons with clipboard fallback support.
 - **Client reply loop**: Paste a client reply and click "Update brief" to re-analyse alongside the original request and current points. Quotes are verified against either the original request or the reply and labelled with their source. Manual edits are preserved, conflicts are flagged as Unclear with a question, and a "What changed" summary is displayed.
@@ -103,6 +103,8 @@ src/
 - **@google/genai** SDK for server-side Gemini API requests
 
 ## AI Disclosure
+
+This app was built with Google AI Studio. Claude was used for planning, research and code review.
 
 BriefReady uses Google's Gemini API (`gemini-helium`) solely on the server to extract structured points, suggest clarifying questions, and compare client replies against earlier statements.
 

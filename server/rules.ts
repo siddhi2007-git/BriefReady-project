@@ -41,7 +41,7 @@ export function redactPII(input: string): RedactionResult {
   const emailRegex = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
   // Matches typical phone formats while avoiding years (2026), currency ($5,000), or simple numbers.
   const phoneRegex =
-    /(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?\d{3,4}[\s.-]?\d{3,4}|\d{3}[\s.-]\d{3}[\s.-]\d{4}|\d{3}[\s.-]\d{4}[\s.-]\d{3,4}|\d{4,5}[\s.-]\d{6}|\+\d{1,3}[\s.-]?\d{6,12}|0\d{9,10})(?!\d)/g;
+    /(?<!\d)(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?\d{3,4}[\s.-]?\d{3,4}|\d{3}[\s.-]\d{3}[\s.-]\d{4}|\d{3}[\s.-]\d{4}[\s.-]\d{3,4}|[6-9]\d{4}[\s.-]?\d{5}|\d{4,5}[\s.-]\d{6}|\+\d{1,3}[\s.-]?\d{6,12}|0\d{9,10})(?!\d)/g;
 
   const ranges: Array<{ start: number; end: number; label: string }> = [];
 
