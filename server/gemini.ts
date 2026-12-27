@@ -152,7 +152,8 @@ Follow these strict rules without exception:
 6. Never mark a subjective or vague word (such as modern, simple, clean, nice, professional, quickly, fast, soon, ASAP, user-friendly, attractive, good, sleek, easy, minimal, affordable) as Confirmed; mark it Unclear and ask what it means specifically.
 7. Allowed categories: deliverables, features, pages, content, design, deadline, budget, responsibilities, constraints, definition of done.
 8. Include explicit Missing points for any important unmentioned categories (especially pages, features, content, deadline, budget, definition of done, deliverables, responsibilities).
-9. Return strictly valid JSON matching the requested schema.`;
+9. EXCLUSIONS RULE: Anything the client does NOT want or explicitly excludes (for example "I do not want online payment right now", "don't want a blog", "no need for login", "not required") MUST use the category "constraints", never "features" or "deliverables".
+10. Return strictly valid JSON matching the requested schema.`;
 
 const REPLY_SYSTEM_INSTRUCTION = `You are a careful project brief analyst updating an existing brief after receiving a client reply.
 Follow these strict rules without exception:
@@ -165,7 +166,8 @@ Follow these strict rules without exception:
 7. Vague/subjective words (modern, simple, clean, nice, professional, quickly, fast, soon, ASAP, user-friendly, attractive, good, etc.) must be marked "Unclear" with a clarifying question.
 8. For Missing points, set quote to "" and source to "none".
 9. Populate the changes array concisely describing what changed after the reply.
-10. Return strictly valid JSON matching the requested schema.`;
+10. EXCLUSIONS RULE: Anything the client does NOT want or explicitly excludes (for example "I do not want online payment right now", "don't want a blog", "no need for login", "not required") MUST use the category "constraints", never "features" or "deliverables".
+11. Return strictly valid JSON matching the requested schema.`;
 
 function parseJsonStrict(rawText: string | undefined): unknown {
   if (!rawText || !rawText.trim()) {

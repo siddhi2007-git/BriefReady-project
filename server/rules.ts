@@ -446,6 +446,14 @@ function tryMatchQuoteInSource(
   return findQuoteRange(text, quote);
 }
 
+const EXCLUSION_QUOTE_REGEX =
+  /\b(?:do\s+not\s+want|don't\s+want|does\s+not\s+want|doesn't\s+want|do\s+not\s+need|don't\s+need|does\s+not\s+need|doesn't\s+need|won't\s+need|no\s+need|not\s+required|not\s+needed|do\s+not\s+include|don't\s+include|should\s+not\s+include|shouldn't\s+include|exclude|excluding)\b/i;
+
+function isExclusionQuote(quote: string): boolean {
+  const normalized = normalizeForSearch(quote);
+  return EXCLUSION_QUOTE_REGEX.test(normalized);
+}
+
 export function applyDeterministicRules(
   rawPoints: RawGeminiPoint[],
   corpus: SourceCorpus,
@@ -459,7 +467,7 @@ export function applyDeterministicRules(
 
   for (let i = 0; i < rawPoints.length; i++) {
     const raw = rawPoints[i];
-    const category = raw.category as BriefCategory;
+    let category = raw.category as BriefCategory;
     const statement = String(raw.statement).trim();
     let status = raw.status as PointStatus;
     let quote = String(raw.quote ?? '').trim();
@@ -546,6 +554,16 @@ export function applyDeterministicRules(
           question = defaultQuestionForCategory(category);
         }
       }
+    }
+
+    // EXCLUSIONS RULE in code: anything the client does NOT want must be "constraints",
+    // never "features" or "deliverables".
+    if (
+      (category === 'features' || category === 'deliverables') &&
+      quote.length > 0 &&
+      isExclusionQuote(quote)
+    ) {
+      category = 'constraints';
     }
 
     // Conflict enforcement: if Gemini flagged a conflict, force Unclear
